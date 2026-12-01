@@ -144,3 +144,56 @@ body {
         font-size: 2rem;
     }
 }
+/* ---------- Melhorias visuais ---------- */
+.titulo-perfil {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+}
+
+.card-perfil {
+    outline: none;
+}
+
+.card-perfil:hover .nome-perfil,
+.card-perfil:focus-visible .nome-perfil {
+    color: #fff;
+}
+
+.card-perfil:focus-visible .avatar-perfil {
+    border: 4px solid white;
+}
+
+.avatar-perfil {
+    width: clamp(90px, 14vw, 150px);
+    height: clamp(90px, 14vw, 150px);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.cor1 { background: linear-gradient(135deg, #E50914, #7a0510); }
+.cor2 { background: linear-gradient(135deg, #2b9cff, #0050a8); }
+.cor3 { background: linear-gradient(135deg, #2ecc71, #0b6b33); }
+
+.card-perfil.selecionado {
+    animation: perfilSelecionado 0.25s ease forwards;
+}
+
+@keyframes perfilSelecionado {
+    to { transform: scale(1.15); opacity: 0.6; }
+}
+
+.btn-gerenciar {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #808080;
+    border-color: #808080;
+}
+
+body:not(.modo-escuro) .card-perfil:hover .nome-perfil {
+    color: #000 !important;
+}
+
+body:not(.modo-escuro) .card-perfil:hover .avatar-perfil {
+    border-color: #141414;
+}

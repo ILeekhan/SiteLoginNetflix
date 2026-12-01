@@ -63,7 +63,7 @@ body {
 .hero {
     height: 100vh;
     background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-        url('../assets/images/background.jpg') center/cover no-repeat;
+        url('../assets/images/otimizadas/TheWitcher.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -267,4 +267,47 @@ body {
         min-width: 120px;
         height: 170px;
     }
+}
+
+/* Chamada com e-mail (estilo streaming) */
+.hero-cta-texto {
+    font-size: clamp(0.95rem, 1.6vw, 1.15rem) !important;
+    margin-bottom: 16px !important;
+}
+
+.hero-form {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.hero-form input {
+    flex: 1 1 280px;
+    min-height: 56px;
+    padding: 0 16px;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(22, 22, 22, 0.7);
+    border: 1px solid rgba(128, 128, 128, 0.7);
+    border-radius: 4px;
+}
+
+.hero-form input:focus {
+    outline: none;
+    border-color: #fff;
+}
+
+.hero-form .btn-comecar {
+    min-height: 56px;
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    font-weight: 700;
+    padding: 0 26px;
+}
+
+.card-filme img {
+    object-fit: cover;
+    object-position: top;
 }

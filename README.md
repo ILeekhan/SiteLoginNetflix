@@ -15,17 +15,21 @@ https://ileekhan.github.io/SiteLoginNetflix/
 
 ## 📋 Funcionalidades
 
-* Sistema de Cadastro e Login
-* Seleção de Perfis
-* Banner Dinâmico Automático
-* Catálogo de Filmes e Séries
-* Busca em Tempo Real
-* Favoritos (Minha Lista)
-* Histórico de Assistidos
-* Modal de Informações
-* Reprodução de Vídeos
-* Layout Responsivo
-* Persistência de Dados com LocalStorage
+* Login por e-mail, nome de usuário ou CPF, com "Lembrar de mim" e bloqueio temporário após 5 tentativas erradas
+* Cadastro com regra de **+18 anos**, validação de **CPF** (dígitos verificadores), **e-mail**, **celular com DDD**, nome de usuário único e medidor de força da senha
+* Recuperação de conta em 3 etapas: identificação (e-mail/CPF + data de nascimento), código de 6 dígitos (simulado) e nova senha
+* Senhas salvas com hash SHA-256 + salt (contas antigas são migradas automaticamente no login)
+* Seleção de Perfis (Principal, Infantil e Convidado), com troca de perfil pelo menu do avatar
+* Banner (billboard) rotativo com indicadores, selo Top 10 e classificação indicativa
+* Catálogo em linhas: Continuar assistindo (com barra de progresso), Top 10, Em Alta, Minha Lista, gêneros e Assistidos Recentemente
+* Cards com prévia ao passar o mouse (assistir, Minha Lista, gostei, detalhes)
+* Modal de detalhes com elenco, gêneros e títulos semelhantes
+* Navegação por Séries, Filmes, Bombando e Minha Lista
+* Busca em tempo real por título, gênero, elenco ou ano
+* Minha Lista, curtidas e histórico salvos por usuário e por perfil
+* Reprodução de vídeos (trailers do YouTube)
+* Modo escuro/claro, layout responsivo e imagens otimizadas para carregar mais rápido
+* Persistência de dados com LocalStorage (nenhum dado é enviado para servidor)
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -44,7 +48,7 @@ SiteLoginNetflix/
 
 ├── CSS/
 
-├── Js/
+├── Js/   (common.js com funções compartilhadas)
 
 ├── index.html
 

@@ -3,105 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Netflix Clone</title>
+    <title>Início - Netflix Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="modo-escuro">
     <!-- Navbar -->
-    <nav class="navbar">
-        <div class="container navbar-container">
-            <h1 class="logo">NETFLIX</h1>
+    <nav class="navbar" aria-label="Navegação principal">
+        <div class="navbar-container">
+            <div class="nav-esquerda">
+                <a href="dashboard.html" class="logo" aria-label="Início">NETFLIX</a>
 
-            <ul class="nav-links">
-                <li><a href="#" class="ativo">Início</a></li>
-                <li><a href="#">Séries</a></li>
-                <li><a href="#">Filmes</a></li>
-                <li><a href="#">Minha Lista</a></li>
-            </ul>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="ativo" data-view="inicio">Início</a></li>
+                    <li><a href="#" data-view="series">Séries</a></li>
+                    <li><a href="#" data-view="filmes">Filmes</a></li>
+                    <li><a href="#" data-view="bombando">Bombando</a></li>
+                    <li><a href="#" data-view="lista">Minha Lista</a></li>
+                </ul>
+
+                <!-- Menu "Navegar" (celular) -->
+                <div class="nav-mobile">
+                    <button class="nav-mobile-btn" id="navMobileBtn" aria-haspopup="true" aria-expanded="false">
+                        Navegar <span class="seta">▾</span>
+                    </button>
+                    <ul class="nav-mobile-menu" id="navMobileMenu">
+                        <li><a href="#" data-view="inicio">Início</a></li>
+                        <li><a href="#" data-view="series">Séries</a></li>
+                        <li><a href="#" data-view="filmes">Filmes</a></li>
+                        <li><a href="#" data-view="bombando">Bombando</a></li>
+                        <li><a href="#" data-view="lista">Minha Lista</a></li>
+                    </ul>
+                </div>
+            </div>
 
             <div class="nav-direita">
-                <div class="busca">
-                    <input type="text" id="campoBusca" placeholder="Buscar filmes...">
+                <div class="busca" id="busca">
+                    <button class="icone-btn" id="btnBusca" aria-label="Pesquisar">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+                    </button>
+                    <input type="search" id="campoBusca" placeholder="Títulos, gêneros, elenco" aria-label="Buscar títulos" autocomplete="off">
+                    <button class="busca-limpar" id="buscaLimpar" aria-label="Limpar busca">&times;</button>
                 </div>
+
+                <span class="perfil-tag" id="perfilTag"></span>
+
+                <div class="notificacoes" id="notificacoes">
+                    <button class="icone-btn" id="btnNotificacoes" aria-label="Notificações" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5-6.71V3.5a2 2 0 1 0-4 0v.79A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+                        <span class="badge" id="badgeNotificacoes">4</span>
+                    </button>
+                    <div class="dropdown dropdown-notificacoes" id="listaNotificacoes" role="menu"></div>
+                </div>
+
                 <div class="avatar-menu" id="avatarMenu">
-                    <div class="avatar-pequeno" id="avatarUsuario">L</div>
-                    <div class="menu-sair" id="menuSair">
-                        <button id="btnSair">Sair</button>
+                    <button class="avatar-btn" id="avatarBtn" aria-label="Menu da conta" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar-pequeno" id="avatarUsuario">L</span>
+                        <span class="seta">▾</span>
+                    </button>
+                    <div class="menu-sair dropdown" id="menuSair" role="menu">
+                        <div class="menu-perfis" id="menuPerfis"></div>
+                        <a href="profiles.html" class="menu-item" role="menuitem">✎ Gerenciar perfis</a>
+                        <button class="menu-item" id="btnConta" role="menuitem">👤 Conta</button>
+                        <button class="menu-item" id="btnTema" role="menuitem">◐ Modo claro</button>
+                        <div class="menu-divisor"></div>
+                        <button id="btnSair" class="menu-item menu-sair-btn" role="menuitem">Sair da Netflix</button>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Banner Principal -->
-    <section class="banner">
-        <div class="banner-conteudo">
-            <h2 id="tituloBanner">Stranger Things</h2>
-            <p id="descricaoBanner">Uma cidade pequena enfrenta acontecimentos sobrenaturais e uma dimensão paralela chamada Mundo Invertido.</p>
-            <div class="botoes-banner">
-                <button class="btn btn-assistir" id="btnBannerAssistir">▶ Assistir</button>
-                <button class="btn btn-info">ℹ Mais Informações</button>
+    <main id="conteudoPrincipal">
+        <!-- Banner Principal (Billboard) -->
+        <section class="banner" id="banner" aria-roledescription="carrossel" aria-label="Destaques">
+            <div class="banner-fundo" id="bannerFundo"></div>
+            <img class="banner-imagem" id="bannerImagem" alt="">
+            <div class="banner-gradiente"></div>
+
+            <div class="banner-conteudo">
+                <p class="banner-selo"><span class="selo-n">N</span> S É R I E</p>
+                <h2 id="tituloBanner">Stranger Things</h2>
+                <p class="banner-top" id="bannerTop"></p>
+                <p id="descricaoBanner">Uma cidade pequena enfrenta acontecimentos sobrenaturais e uma dimensão paralela chamada Mundo Invertido.</p>
+                <div class="botoes-banner">
+                    <button class="btn btn-assistir" id="btnBannerAssistir">
+                        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 4v16l14-8L6 4Z"/></svg>
+                        Assistir
+                    </button>
+                    <button class="btn btn-info" id="btnBannerInfo">
+                        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm1 6v7h-2v-7h2Zm-1-4a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 12 6Z"/></svg>
+                        Mais informações
+                    </button>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Seção Continuar Assistindo -->
-    <section class="secao">
-        <div class="container">
-            <h3 class="titulo-secao">🔥 Continuar Assistindo</h3>
-            <div id="continuarAssistindo" class="carrossel"></div>
-        </div>
-    </section>
-
-    <!-- Seção Em Alta -->
-    <section class="secao">
-        <div class="container">
-            <h3 class="titulo-secao">📈 Em Alta</h3>
-            <div id="emAlta" class="carrossel"></div>
-        </div>
-    </section>
-
-    <!-- Seção Minha Lista -->
-    <section class="secao">
-        <div class="container">
-            <h3 class="titulo-secao">⭐ Minha Lista (<span id="contadorLista">0</span>)</h3>
-            <div id="minhaLista" class="carrossel">
-                <p class="vazio-lista">Sua lista está vazia.</p>
+            <div class="banner-lateral">
+                <span class="classificacao-banner" id="classificacaoBanner">16</span>
             </div>
-        </div>
-    </section>
 
-    <!-- Seção Assistidos Recentemente -->
-    <section class="secao">
-        <div class="container">
-            <h3 class="titulo-secao">📌 Assistidos Recentemente</h3>
-            <div id="assistidosRecentes" class="carrossel"></div>
+            <div class="banner-indicadores" id="bannerIndicadores" role="tablist" aria-label="Escolher destaque"></div>
+        </section>
+
+        <!-- Linhas do catálogo (página inicial) -->
+        <div class="linhas" id="linhas">
+            <!-- Seção Continuar Assistindo -->
+            <section class="secao" id="secaoContinuar">
+                <h3 class="titulo-secao">Continuar assistindo como <span id="nomePerfilContinuar"></span></h3>
+                <div class="carrossel-wrapper">
+                    <div id="continuarAssistindo" class="carrossel"></div>
+                </div>
+            </section>
+
+            <!-- Top 10 -->
+            <section class="secao">
+                <h3 class="titulo-secao">Top 10 séries no Brasil hoje</h3>
+                <div class="carrossel-wrapper">
+                    <div id="top10" class="carrossel carrossel-top10"></div>
+                </div>
+            </section>
+
+            <!-- Seção Em Alta -->
+            <section class="secao">
+                <h3 class="titulo-secao">Em Alta</h3>
+                <div class="carrossel-wrapper">
+                    <div id="emAlta" class="carrossel"></div>
+                </div>
+            </section>
+
+            <!-- Seção Minha Lista -->
+            <section class="secao" id="secaoLista">
+                <h3 class="titulo-secao">Minha Lista (<span id="contadorLista">0</span>)</h3>
+                <div class="carrossel-wrapper">
+                    <div id="minhaLista" class="carrossel">
+                        <p class="vazio-lista">Sua lista está vazia.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gêneros -->
+            <section class="secao">
+                <h3 class="titulo-secao">Ficção científica e fantasia</h3>
+                <div class="carrossel-wrapper">
+                    <div id="ficcao" class="carrossel"></div>
+                </div>
+            </section>
+
+            <section class="secao">
+                <h3 class="titulo-secao">Suspense e mistério</h3>
+                <div class="carrossel-wrapper">
+                    <div id="suspense" class="carrossel"></div>
+                </div>
+            </section>
+
+            <!-- Seção Assistidos Recentemente -->
+            <section class="secao" id="secaoRecentes">
+                <h3 class="titulo-secao">Assistidos Recentemente</h3>
+                <div class="carrossel-wrapper">
+                    <div id="assistidosRecentes" class="carrossel"></div>
+                </div>
+            </section>
         </div>
-    </section>
+
+        <!-- Visualização em grade (Séries, Filmes, Minha Lista, Busca) -->
+        <section class="grade-view" id="gradeView" hidden>
+            <div class="grade-topo">
+                <h2 id="gradeTitulo">Séries</h2>
+                <p id="gradeSubtitulo" class="grade-subtitulo"></p>
+            </div>
+            <div class="grade" id="grade"></div>
+        </section>
+    </main>
 
     <!-- Modal Detalhes -->
-    <div id="modalDetalhes" class="modal">
+    <div id="modalDetalhes" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
         <div class="modal-conteudo">
-            <span class="fechar">&times;</span>
-            <h2 id="modalTitulo"></h2>
-            <p id="modalDescricao"></p>
-            <div class="modal-botoes">
-                <button class="btn btn-assistir" id="btnModalAssistir">▶ Assistir</button>
-                <button class="btn btn-favoritar">⭐ Favoritar</button>
+            <button class="fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-capa">
+                <img id="modalImagem" alt="">
+                <div class="modal-capa-gradiente"></div>
+                <div class="modal-capa-conteudo">
+                    <h2 id="modalTitulo"></h2>
+                    <div class="modal-botoes">
+                        <button class="btn btn-assistir" id="btnModalAssistir">
+                            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 4v16l14-8L6 4Z"/></svg>
+                            Assistir
+                        </button>
+                        <button class="btn-circulo btn-favoritar" id="btnModalLista" aria-label="Adicionar à Minha Lista"></button>
+                        <button class="btn-circulo" id="btnModalCurtir" aria-label="Gostei"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-corpo">
+                <div class="modal-colunas">
+                    <div>
+                        <p class="meta" id="modalMeta"></p>
+                        <p class="modal-top" id="modalTop"></p>
+                        <p id="modalDescricao"></p>
+                    </div>
+                    <div class="modal-ficha" id="modalFicha"></div>
+                </div>
+                <h3 class="modal-subtitulo">Títulos semelhantes</h3>
+                <div class="semelhantes" id="modalSemelhantes"></div>
             </div>
         </div>
     </div>
 
+    <!-- Modal Conta -->
+    <div id="modalConta" class="modal" role="dialog" aria-modal="true" aria-labelledby="contaTitulo">
+        <div class="modal-conteudo modal-pequeno">
+            <button class="fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-corpo">
+                <h2 id="contaTitulo">Conta</h2>
+                <dl class="conta-dados" id="contaDados"></dl>
+                <p class="aviso-demo">Dados salvos apenas neste navegador (projeto de estudo).</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
     <!-- Rodapé -->
     <footer class="rodape">
         <div class="container">
+            <ul class="rodape-links">
+                <li><a href="#">Audiodescrição</a></li>
+                <li><a href="#">Central de Ajuda</a></li>
+                <li><a href="#">Termos de Uso</a></li>
+                <li><a href="#">Privacidade</a></li>
+                <li><a href="#">Preferências de cookies</a></li>
+                <li><a href="#">Entre em contato</a></li>
+            </ul>
             <p>© 2026 Netflix Clone - Projeto para estudos</p>
             <p class="aviso-demo">⚠️ Site apenas demonstrativo — Projeto de estudo de Análise e Desenvolvimento de Sistemas</p>
         </div>
     </footer>
 
+    <script src="Js/common.js"></script>
     <script src="Js/dashboard.js"></script>
 </body>
 </html>

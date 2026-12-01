@@ -29,21 +29,6 @@ body:not(.modo-escuro) {
     color: #141414 !important;
 }
 
-body:not(.modo-escuro) .login-card,
-body:not(.modo-escuro) .modal-conteudo {
-    background-color: #f5f5f5 !important;
-    color: #141414 !important;
-}
-
-body:not(.modo-escuro) input {
-    background-color: #e0e0e0 !important;
-    color: #141414 !important;
-}
-
-body:not(.modo-escuro) input::placeholder {
-    color: #666666 !important;
-}
-
 body:not(.modo-escuro) .faq-pergunta,
 body:not(.modo-escuro) .faq-resposta {
     background-color: #e0e0e0 !important;
@@ -66,10 +51,6 @@ body:not(.modo-escuro) .btn-sair-conta:hover,
 body:not(.modo-escuro) .btn-gerenciar:hover {
     color: #000000 !important;
     border-color: #000000 !important;
-}
-
-body:not(.modo-escuro) .links a:not(.btn-criar-conta) {
-    color: #555555 !important;
 }
 
 body:not(.modo-escuro) .card-filme {
@@ -162,7 +143,7 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-    background: #141414;
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -184,4 +165,42 @@ html {
         padding: 8px 16px;
         font-size: 0.9rem;
     }
+}
+
+/* Notificação (toast) global */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background-color: #2b2b2b;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 6px;
+    border-left: 4px solid #E50914;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 100000;
+    opacity: 0;
+    pointer-events: none;
+    max-width: calc(100% - 32px);
+    font-size: 0.95rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast[data-tipo="sucesso"] { border-left-color: #46d369; }
+.toast[data-tipo="erro"] { border-left-color: #E50914; }
+
+/* Foco visível para acessibilidade */
+:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+body:not(.modo-escuro) :focus-visible {
+    outline-color: #141414;
 }

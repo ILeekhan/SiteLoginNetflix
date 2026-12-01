@@ -5,61 +5,88 @@
     font-family: 'Roboto', sans-serif;
 }
 
-body {
-    background-color: #141414;
-    color: white;
-    padding: 20px;
+body,
+body:not(.modo-escuro) {
+    background-color: #000 !important;
+    color: #fff !important;
+    min-height: 100vh;
 }
 
 .player-container {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
+    padding: 16px;
+}
+
+.player-topo {
+    margin-bottom: 16px;
 }
 
 .btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     color: #fff;
-    background-color: #E50914;
-    padding: 8px 16px;
-    border-radius: 3px;
+    background: transparent;
+    padding: 8px 4px;
+    font-size: 1rem;
+    font-weight: 500;
     text-decoration: none;
-    display: inline-block;
-    margin-bottom: 20px;
+    transition: transform 0.2s, color 0.2s;
 }
 
-h1 {
-    margin-bottom: 20px;
-    font-size: 2rem;
+.btn-voltar:hover {
+    transform: translateX(-4px);
+    color: #e5e5e5;
 }
 
 .video-principal {
     width: 100%;
-    height: 650px;
-    margin-bottom: 20px;
+    aspect-ratio: 16 / 9;
+    max-height: 78vh;
+    margin-bottom: 24px;
+    background: #111;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(229, 9, 20, 0.12);
 }
 
 .video-principal iframe {
     width: 100%;
     height: 100%;
     border: none;
-    border-radius: 4px;
 }
 
 .descricao-video {
     background-color: #181818;
-    padding: 20px;
-    border-radius: 4px;
+    padding: 24px;
+    border-radius: 6px;
     line-height: 1.6;
 }
 
-/* Responsivo */
-@media (max-width: 768px) {
-    .video-principal {
-        height: 400px;
-    }
+.descricao-video h1 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 900;
+    margin: 6px 0 10px;
+}
+
+.player-meta {
+    color: #bcbcbc;
+    font-size: 0.95rem;
+}
+
+.relevancia {
+    color: #46d369;
+    font-weight: 700;
+}
+
+.classificacao {
+    border: 1px solid #777;
+    padding: 0 6px;
 }
 
 @media (max-width: 480px) {
-    .video-principal {
-        height: 220px;
+    .btn-voltar span {
+        display: none;
     }
 }

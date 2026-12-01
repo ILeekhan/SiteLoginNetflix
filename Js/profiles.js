@@ -2,39 +2,37 @@
 // ARQUIVO: profiles.js
 // ==========================================
 
-// ✅ CARREGAR MODO SALVO
-window.addEventListener('DOMContentLoaded', () => {
-    const modo = localStorage.getItem('modoEscuro');
-    if (modo === 'ativado') {
-        document.body.classList.add('modo-escuro');
-    } else {
-        document.body.classList.remove('modo-escuro');
-    }
-});
-
 // Verificar se está logado
-const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
-if (!usuarioLogado) window.location.href = 'login.html';
+const usuarioLogado = App.exigirLogin();
 
-// Mostrar inicial do nome
-document.getElementById('inicialUsuario').textContent = usuarioLogado.nome.charAt(0).toUpperCase();
+if (usuarioLogado) {
+    const primeiroNome = (usuarioLogado.nome || usuarioLogado.usuario || 'Principal').trim().split(' ')[0];
 
-// Selecionar perfil
-document.querySelectorAll('.card-perfil').forEach(card => {
-    card.onclick = () => {
-        localStorage.setItem('perfilAtivo', card.dataset.perfil);
-        window.location.href = 'dashboard.html';
-    };
-});
+    // Mostrar inicial e primeiro nome no perfil principal
+    document.getElementById('inicialUsuario').textContent = primeiroNome.charAt(0).toUpperCase();
+    document.getElementById('nomePrincipal').textContent = primeiroNome;
 
-// Botão SAIR DA CONTA
-document.getElementById('btnSairConta').addEventListener('click', () => {
-    localStorage.removeItem('usuarioLogado');
-    localStorage.removeItem('perfilAtivo');
-    window.location.href = 'login.html';
-});
+    // Selecionar perfil
+    document.querySelectorAll('.card-perfil').forEach(card => {
+        const entrar = () => {
+            localStorage.setItem('perfilAtivo', card.dataset.perfil);
+            card.classList.add('selecionado');
+            setTimeout(() => window.location.href = 'dashboard.html', 250);
+        };
+        card.addEventListener('click', entrar);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                entrar();
+            }
+        });
+    });
 
-// Botão GERENCIAR PERFIS
-document.getElementById('btnGerenciar').addEventListener('click', () => {
-    alert("Função: Gerenciar perfis - em desenvolvimento!");
-});
+    // Botão SAIR DA CONTA
+    document.getElementById('btnSairConta').addEventListener('click', App.sair);
+
+    // Botão GERENCIAR PERFIS
+    document.getElementById('btnGerenciar').addEventListener('click', () => {
+        App.toast('Gerenciar perfis — em desenvolvimento!');
+    });
+}

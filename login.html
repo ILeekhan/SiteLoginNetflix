@@ -4,85 +4,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar - Netflix</title>
-    <link rel="stylesheet" href="CSS/login.css">
-    <link rel="stylesheet" href="CSS/style.css">
+    <title>Entrar - Netflix Clone</title>
+    <meta name="description" content="Projeto de estudo: tela de login, cadastro e recuperação de conta.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/login.css">
 </head>
 
-<body>
+<body class="modo-escuro">
+    <!-- Fundo com mosaico dos cartazes -->
+    <div class="login-mosaico" aria-hidden="true">
+        <div class="mosaico-trilha">
+            <img src="assets/images/otimizadas/StrangerThings.jpg" alt="">
+            <img src="assets/images/otimizadas/TheWitcher.jpg" alt="">
+            <img src="assets/images/otimizadas/Wandinha.jpg" alt="">
+            <img src="assets/images/otimizadas/Dark.jpg" alt="">
+            <img src="assets/images/otimizadas/TheWitcher.jpg" alt="">
+            <img src="assets/images/otimizadas/StrangerThings.jpg" alt="">
+            <img src="assets/images/otimizadas/Dark.jpg" alt="">
+            <img src="assets/images/otimizadas/Wandinha.jpg" alt="">
+            <img src="assets/images/otimizadas/StrangerThings.jpg" alt="">
+            <img src="assets/images/otimizadas/Wandinha.jpg" alt="">
+            <img src="assets/images/otimizadas/TheWitcher.jpg" alt="">
+            <img src="assets/images/otimizadas/Dark.jpg" alt="">
+        </div>
+    </div>
+
     <div class="login-bg">
         <header class="login-header">
-            <h1 class="logo">NETFLIX</h1>
+            <a href="index.html" class="logo" aria-label="Página inicial">NETFLIX</a>
         </header>
 
-        <!-- Card de Login -->
-        <div class="login-card">
-            <h2>Entrar</h2>
+        <main class="login-card" aria-labelledby="tituloLogin">
+            <h2 id="tituloLogin">Entrar</h2>
 
-            <form id="loginForm" class="form">
-                <div class="input-group">
-                    <input type="text" id="loginEmail" placeholder="E-mail ou usuário" required>
+            <form id="loginForm" class="form" novalidate>
+                <div class="campo">
+                    <input type="text" id="loginEmail" placeholder=" " autocomplete="username" required
+                        aria-describedby="loginEmailErro">
+                    <label for="loginEmail">E-mail, usuário ou CPF</label>
+                    <small class="campo-erro" id="loginEmailErro"></small>
                 </div>
 
-                <div class="input-group senha-group">
-                    <input type="password" id="loginSenha" placeholder="Senha" minlength="8" required>
-                    <button type="button" class="btn-mostrar-senha">👁️</button>
+                <div class="campo campo-senha">
+                    <input type="password" id="loginSenha" placeholder=" " autocomplete="current-password" required
+                        aria-describedby="loginSenhaErro">
+                    <label for="loginSenha">Senha</label>
+                    <button type="button" class="btn-mostrar-senha" data-alvo="loginSenha"
+                        aria-label="Mostrar senha">Mostrar</button>
+                    <small class="campo-erro" id="loginSenhaErro"></small>
                 </div>
 
-                <div class="lembrar">
-                    <input type="checkbox" id="lembrarUsuario">
-                    <label for="lembrarUsuario">Lembrar de mim</label>
-                </div>
+                <div id="loginErro" class="alerta alerta-erro" role="alert" style="display: none;"></div>
 
-                <button type="submit" class="btn btn-entrar-grande">Entrar</button>
-
+                <button type="submit" class="btn btn-entrar-grande" id="btnEntrar">
+                    <span class="btn-texto">Entrar</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
                 <div id="loginLoading" class="loading" style="display: none;">Carregando...</div>
-                <div id="loginErro" class="mensagem-erro" style="display: none;"></div>
+
+                <div class="login-ajuda">
+                    <label class="lembrar">
+                        <input type="checkbox" id="lembrarUsuario">
+                        <span>Lembrar de mim</span>
+                    </label>
+                    <a href="#" id="abrirRecuperar">Esqueceu a senha?</a>
+                </div>
             </form>
 
             <div class="links">
-                <!-- BOTÃO CRIAR CONTA MAIS BONITO -->
-                <a href="#" id="abrirCadastro" class="btn-criar-conta">✨ Criar nova conta</a>
-                <a href="#" id="abrirRecuperar">Esqueci minha senha</a>
+                <p class="novo-por-aqui">Novo por aqui?
+                    <a href="#" id="abrirCadastro" class="btn-criar-conta">Assine agora.</a>
+                </p>
+                <p class="info-recaptcha">Projeto de estudo: seus dados ficam salvos <strong>apenas neste
+                        navegador</strong> (localStorage) e nunca são enviados para nenhum servidor. Não use senhas
+                    reais.</p>
             </div>
 
             <div class="dark-mode-toggle">
                 <label class="switch">
-                    <input type="checkbox" id="darkMode">
+                    <input type="checkbox" id="darkMode" checked>
                     <span class="slider"></span>
                 </label>
                 <span>Modo Escuro</span>
             </div>
-        </div>
+        </main>
+
+        <footer class="login-rodape">
+            <p class="aviso-demo">⚠️ Site apenas demonstrativo — Projeto de estudo de Análise e Desenvolvimento de
+                Sistemas. Não possui vínculo com a Netflix.</p>
+        </footer>
     </div>
 
-    <!-- Modal Cadastro -->
-    <div id="modalCadastro" class="modal">
-        <div class="modal-conteudo">
-            <span class="fechar">&times;</span>
-            <h2>Criar Conta</h2>
-            <form id="cadastroForm">
-                <input type="text" id="nomeCompleto" placeholder="Nome completo" required>
-                <input type="email" id="cadastroEmail" placeholder="E-mail" required>
-                <input type="text" id="cadastroUsuario" placeholder="Nome de usuário" required>
-                <input type="password" id="cadastroSenha" placeholder="Senha (mínimo 8 caracteres)" minlength="8"
-                    required>
-                <input type="password" id="confirmaSenha" placeholder="Confirmar senha" required>
-                <button type="submit" class="btn btn-cadastrar">Criar Conta</button>
-                <div id="cadastroErro" class="mensagem-erro"></div>
+    <!-- ===================== Modal Cadastro ===================== -->
+    <div id="modalCadastro" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloCadastro">
+        <div class="modal-conteudo modal-largo">
+            <button type="button" class="fechar" aria-label="Fechar">&times;</button>
+            <p class="passo-indicador">Criar conta · Somente maiores de 18 anos</p>
+            <h2 id="tituloCadastro">Crie sua conta</h2>
+            <p class="modal-subtitulo">Preencha seus dados. Todos os campos são obrigatórios.</p>
+
+            <form id="cadastroForm" class="form form-grid" novalidate>
+                <div class="campo campo-inteiro">
+                    <input type="text" id="nomeCompleto" placeholder=" " autocomplete="name" maxlength="80" required>
+                    <label for="nomeCompleto">Nome completo</label>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="campo">
+                    <input type="date" id="cadastroNascimento" placeholder=" " autocomplete="bday" required>
+                    <label for="cadastroNascimento" class="label-fixo">Data de nascimento</label>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="campo">
+                    <input type="text" id="cadastroCpf" placeholder=" " inputmode="numeric" maxlength="14" required>
+                    <label for="cadastroCpf">CPF</label>
+                    <small class="campo-erro"></small>
+                    <button type="button" class="link-pequeno" id="gerarCpfTeste">Gerar CPF de teste</button>
+                </div>
+
+                <div class="campo">
+                    <input type="email" id="cadastroEmail" placeholder=" " autocomplete="email" maxlength="100" required>
+                    <label for="cadastroEmail">E-mail</label>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="campo">
+                    <input type="tel" id="cadastroCelular" placeholder=" " inputmode="numeric" autocomplete="tel-national"
+                        maxlength="15" required>
+                    <label for="cadastroCelular">Celular com DDD</label>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="campo campo-inteiro">
+                    <input type="text" id="cadastroUsuario" placeholder=" " autocomplete="username" maxlength="20"
+                        required>
+                    <label for="cadastroUsuario">Nome de usuário</label>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="campo campo-senha">
+                    <input type="password" id="cadastroSenha" placeholder=" " autocomplete="new-password" required>
+                    <label for="cadastroSenha">Senha</label>
+                    <button type="button" class="btn-mostrar-senha" data-alvo="cadastroSenha"
+                        aria-label="Mostrar senha">Mostrar</button>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="campo campo-senha">
+                    <input type="password" id="confirmaSenha" placeholder=" " autocomplete="new-password" required>
+                    <label for="confirmaSenha">Confirmar senha</label>
+                    <button type="button" class="btn-mostrar-senha" data-alvo="confirmaSenha"
+                        aria-label="Mostrar senha">Mostrar</button>
+                    <small class="campo-erro"></small>
+                </div>
+
+                <div class="forca-senha campo-inteiro" id="forcaSenha" aria-live="polite">
+                    <div class="forca-barra"><span></span></div>
+                    <ul class="requisitos">
+                        <li data-req="tamanho">8+ caracteres</li>
+                        <li data-req="maiuscula">Letra maiúscula</li>
+                        <li data-req="minuscula">Letra minúscula</li>
+                        <li data-req="numero">Número</li>
+                        <li data-req="especial">Símbolo</li>
+                    </ul>
+                </div>
+
+                <label class="checkbox-termos campo-inteiro">
+                    <input type="checkbox" id="aceitoTermos" required>
+                    <span>Declaro que tenho <strong>18 anos ou mais</strong> e aceito os termos de uso deste projeto
+                        demonstrativo.</span>
+                </label>
+
+                <div id="cadastroErro" class="mensagem-erro alerta alerta-erro campo-inteiro" role="alert"></div>
+
+                <button type="submit" class="btn btn-cadastrar btn-entrar-grande campo-inteiro">
+                    <span class="btn-texto">Criar Conta</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
             </form>
         </div>
     </div>
 
-    <!-- Modal Recuperar Senha -->
-    <div id="modalRecuperar" class="modal">
+    <!-- ===================== Modal Recuperar Conta ===================== -->
+    <div id="modalRecuperar" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloRecuperar">
         <div class="modal-conteudo">
-            <span class="fechar">&times;</span>
-            <h2>Recuperar Senha</h2>
-            <form id="recuperarForm">
-                <input type="email" id="recuperarEmail" placeholder="Digite seu e-mail" required>
-                <button type="submit" class="btn btn-recuperar">Enviar</button>
+            <button type="button" class="fechar" aria-label="Fechar">&times;</button>
+            <p class="passo-indicador" id="recuperarPasso">Passo 1 de 3</p>
+            <h2 id="tituloRecuperar">Recuperar conta</h2>
+
+            <!-- Passo 1: identificar a conta -->
+            <form id="recuperarForm" class="form recuperar-etapa" data-etapa="1" novalidate>
+                <p class="modal-subtitulo">Informe o e-mail ou CPF cadastrado e sua data de nascimento para
+                    confirmarmos que a conta é sua.</p>
+                <div class="campo">
+                    <input type="text" id="recuperarEmail" placeholder=" " autocomplete="username" required>
+                    <label for="recuperarEmail">E-mail ou CPF</label>
+                    <small class="campo-erro"></small>
+                </div>
+                <div class="campo">
+                    <input type="date" id="recuperarNascimento" placeholder=" " required>
+                    <label for="recuperarNascimento" class="label-fixo">Data de nascimento</label>
+                    <small class="campo-erro"></small>
+                </div>
+                <div class="alerta alerta-erro" role="alert" style="display:none"></div>
+                <button type="submit" class="btn btn-recuperar btn-entrar-grande">Enviar código</button>
+            </form>
+
+            <!-- Passo 2: código de verificação -->
+            <form id="codigoForm" class="form recuperar-etapa" data-etapa="2" novalidate hidden>
+                <p class="modal-subtitulo" id="codigoDestino"></p>
+                <div class="alerta alerta-info" id="codigoDemo"></div>
+                <div class="codigo-inputs" id="codigoInputs">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+                </div>
+                <div class="alerta alerta-erro" role="alert" style="display:none"></div>
+                <button type="submit" class="btn btn-entrar-grande">Verificar código</button>
+                <button type="button" class="link-pequeno" id="reenviarCodigo" disabled>Reenviar código</button>
+            </form>
+
+            <!-- Passo 3: nova senha -->
+            <form id="novaSenhaForm" class="form recuperar-etapa" data-etapa="3" novalidate hidden>
+                <p class="modal-subtitulo" id="recuperarUsuarioInfo"></p>
+                <div class="campo campo-senha">
+                    <input type="password" id="novaSenha" placeholder=" " autocomplete="new-password" required>
+                    <label for="novaSenha">Nova senha</label>
+                    <button type="button" class="btn-mostrar-senha" data-alvo="novaSenha"
+                        aria-label="Mostrar senha">Mostrar</button>
+                    <small class="campo-erro"></small>
+                </div>
+                <div class="campo campo-senha">
+                    <input type="password" id="confirmaNovaSenha" placeholder=" " autocomplete="new-password" required>
+                    <label for="confirmaNovaSenha">Confirmar nova senha</label>
+                    <button type="button" class="btn-mostrar-senha" data-alvo="confirmaNovaSenha"
+                        aria-label="Mostrar senha">Mostrar</button>
+                    <small class="campo-erro"></small>
+                </div>
+                <div class="alerta alerta-erro" role="alert" style="display:none"></div>
+                <button type="submit" class="btn btn-entrar-grande">Salvar nova senha</button>
             </form>
         </div>
     </div>
@@ -90,6 +257,7 @@
     <!-- Toast Notification -->
     <div id="toast" class="toast"></div>
 
+    <script src="Js/common.js"></script>
     <script src="Js/auth.js"></script>
 </body>
 
