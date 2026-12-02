@@ -66,6 +66,68 @@ const App = (() => {
         return `${nome}:${id}:${perfil}`;
     }
 
+    // ---------- Perfis (salvos por usuário) ----------
+    const MAX_PERFIS = 5;
+    const CORES_PERFIL = {
+        vermelho: 'linear-gradient(135deg, #E50914, #7a0510)',
+        azul: 'linear-gradient(135deg, #2b9cff, #0050a8)',
+        verde: 'linear-gradient(135deg, #2ecc71, #0b6b33)',
+        amarelo: 'linear-gradient(135deg, #f5c518, #b8860b)',
+        roxo: 'linear-gradient(135deg, #9b59ff, #4b1fa8)',
+        rosa: 'linear-gradient(135deg, #ff5fa2, #b0125b)',
+        laranja: 'linear-gradient(135deg, #ff8a3d, #b84a00)',
+        cinza: 'linear-gradient(135deg, #8a8a8a, #3d3d3d)'
+    };
+    // '' = inicial do nome
+    const AVATARES_PERFIL = ['', '👤', '👶', '😎', '🐱', '🐶', '🦊', '🐼', '👽', '🤖', '🎮', '🍿'];
+
+    function chavePerfis() {
+        const u = usuarioLogado() || {};
+        return `perfis:${u.id || u.email || u.usuario || 'anonimo'}`;
+    }
+
+    function perfisPadrao() {
+        const u = usuarioLogado() || {};
+        const primeiro = String(u.nome || u.usuario || 'Principal').trim().split(/\s+/)[0];
+        return [
+            { id: 'Principal', nome: primeiro, avatar: '', cor: 'vermelho', infantil: false },
+            { id: 'Infantil', nome: 'Infantil', avatar: '👶', cor: 'azul', infantil: true },
+            { id: 'Convidado', nome: 'Convidado', avatar: '👤', cor: 'verde', infantil: false }
+        ];
+    }
+
+    function obterPerfis() {
+        const lista = ler(chavePerfis());
+        return Array.isArray(lista) && lista.length ? lista : perfisPadrao();
+    }
+
+    function salvarPerfis(lista) {
+        salvar(chavePerfis(), lista);
+    }
+
+    function idPerfilAtivo() {
+        try { return localStorage.getItem('perfilAtivo'); } catch (e) { return null; }
+    }
+
+    function perfilAtivo() {
+        const id = idPerfilAtivo();
+        return obterPerfis().find(p => p.id === id) || null;
+    }
+
+    // Apaga os dados (Minha Lista, histórico...) de um perfil excluído
+    function apagarDadosDoPerfil(idPerfil) {
+        const u = usuarioLogado() || {};
+        const uid = u.id || u.email || u.usuario || 'anonimo';
+        ['minhaLista', 'curtidas', 'historico', 'notifLidas'].forEach(nome => remover(`${nome}:${uid}:${idPerfil}`));
+    }
+
+    // Preenche um elemento de avatar (inicial ou emoji + cor de fundo)
+    function desenharAvatar(el, perfil) {
+        el.textContent = perfil.avatar || (perfil.nome || '?').trim().charAt(0).toUpperCase();
+        el.style.background = CORES_PERFIL[perfil.cor] || CORES_PERFIL.vermelho;
+        el.classList.toggle('avatar-emoji', !!perfil.avatar);
+    }
+
     // ---------- Utilidades ----------
     function escaparHTML(texto) {
         return String(texto ?? '').replace(/[&<>"']/g, c => ({
@@ -101,6 +163,8 @@ const App = (() => {
         ler, salvar, remover,
         temaEscuroAtivo, aplicarTema,
         usuarioLogado, exigirLogin, sair, chaveDoPerfil,
+        MAX_PERFIS, CORES_PERFIL, AVATARES_PERFIL,
+        obterPerfis, salvarPerfis, perfilAtivo, idPerfilAtivo, apagarDadosDoPerfil, desenharAvatar,
         escaparHTML, toast
     };
 })();

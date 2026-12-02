@@ -197,3 +197,405 @@ body:not(.modo-escuro) .card-perfil:hover .nome-perfil {
 body:not(.modo-escuro) .card-perfil:hover .avatar-perfil {
     border-color: #141414;
 }
+
+/* ==========================================
+   GERENCIAR PERFIS
+========================================== */
+.card-perfil {
+    position: relative;
+    width: clamp(90px, 14vw, 150px);
+}
+
+.avatar-perfil {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.avatar-emoji {
+    font-weight: 400;
+}
+
+.nome-perfil {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.selo-infantil {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #2b9cff;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Modo gerenciar: avatar escurecido com lápis por cima */
+.gerenciando .card-perfil:not(.card-adicionar) .avatar-perfil {
+    filter: brightness(0.45);
+}
+
+.lapis {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    pointer-events: none;
+}
+
+.lapis svg {
+    width: 34%;
+    height: 34%;
+    padding: 6px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+/* Card "Adicionar perfil" */
+.avatar-adicionar {
+    background: transparent !important;
+    color: #808080;
+    font-size: clamp(3rem, 7vw, 5rem) !important;
+    font-weight: 300 !important;
+    border: 4px solid transparent;
+}
+
+.card-adicionar:hover .avatar-adicionar,
+.card-adicionar:focus-visible .avatar-adicionar {
+    background: #e5e5e5 !important;
+    color: #141414;
+}
+
+body:not(.modo-escuro) .card-adicionar:hover .avatar-adicionar {
+    background: #141414 !important;
+    color: #fff;
+}
+
+.btn-concluido {
+    background: #fff !important;
+    color: #141414 !important;
+    border-color: #fff !important;
+    font-weight: 700;
+}
+
+.btn-concluido:hover {
+    background: #E50914 !important;
+    color: #fff !important;
+    border-color: #E50914 !important;
+}
+
+/* ---------- Editor (tela cheia) ---------- */
+.editor-perfil {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 20, 20, 0.97);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 48px 16px;
+    text-align: left;
+}
+
+.editor-perfil[hidden] {
+    display: none;
+}
+
+body:not(.modo-escuro) .editor-perfil {
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.editor-conteudo {
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+    animation: editorEntrar 0.25s ease;
+}
+
+@keyframes editorEntrar {
+    from { opacity: 0; transform: scale(1.04); }
+    to { opacity: 1; transform: none; }
+}
+
+.editor-conteudo h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 500;
+}
+
+.editor-subtitulo {
+    color: #999;
+    margin: 6px 0 20px;
+}
+
+.editor-corpo {
+    display: flex;
+    gap: 28px;
+    padding: 24px 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+body:not(.modo-escuro) .editor-corpo {
+    border-color: #ddd;
+}
+
+.editor-avatar-preview .avatar-perfil {
+    width: clamp(90px, 16vw, 130px);
+    height: clamp(90px, 16vw, 130px);
+    margin: 0;
+}
+
+.editor-campos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-label {
+    font-size: 0.85rem;
+    color: #b3b3b3;
+    margin: 14px 0 8px;
+}
+
+.editor-label:first-child {
+    margin-top: 0;
+}
+
+body:not(.modo-escuro) .editor-label {
+    color: #555;
+}
+
+#nomePerfil {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 1.1rem;
+    color: #fff;
+    background: #666;
+    border: 2px solid transparent;
+    border-radius: 2px;
+}
+
+body:not(.modo-escuro) #nomePerfil {
+    background: #e6e6e6;
+    color: #141414;
+}
+
+#nomePerfil:focus {
+    outline: none;
+    border-color: #fff;
+}
+
+body:not(.modo-escuro) #nomePerfil:focus {
+    border-color: #141414;
+}
+
+#nomePerfil.invalido {
+    border-color: #E50914;
+}
+
+.editor-erro {
+    color: #ff4d55;
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+.editor-erro:empty {
+    display: none;
+}
+
+.opcoes-avatar,
+.opcoes-cor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.opcao-avatar,
+.opcao-cor {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.opcao-avatar {
+    background: #2f2f2f;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+body:not(.modo-escuro) .opcao-avatar {
+    background: #e6e6e6;
+    color: #141414;
+}
+
+.opcao-cor {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.opcao-avatar:hover,
+.opcao-cor:hover {
+    transform: scale(1.1);
+}
+
+.opcao-avatar[aria-checked="true"],
+.opcao-cor[aria-checked="true"] {
+    border-color: #fff;
+}
+
+body:not(.modo-escuro) .opcao-avatar[aria-checked="true"],
+body:not(.modo-escuro) .opcao-cor[aria-checked="true"] {
+    border-color: #141414;
+}
+
+.editor-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 20px;
+    cursor: pointer;
+    line-height: 1.35;
+}
+
+.editor-check input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: #E50914;
+    cursor: pointer;
+}
+
+.editor-check small {
+    color: #999;
+}
+
+.editor-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.btn-editor {
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: transparent;
+    color: #808080;
+    border: 1px solid #808080;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-editor:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+body:not(.modo-escuro) .btn-editor:hover {
+    color: #141414;
+    border-color: #141414;
+}
+
+.btn-salvar {
+    background: #fff;
+    color: #141414;
+    border-color: #fff;
+    font-weight: 700;
+}
+
+.btn-salvar:hover {
+    background: #E50914;
+    border-color: #E50914;
+    color: #fff !important;
+}
+
+body:not(.modo-escuro) .btn-salvar {
+    background: #141414;
+    color: #fff;
+    border-color: #141414;
+}
+
+.btn-excluir[hidden] {
+    display: none;
+}
+
+.confirmar-exclusao {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #E50914;
+    border-radius: 4px;
+    background: rgba(229, 9, 20, 0.08);
+    line-height: 1.5;
+}
+
+.confirmar-exclusao[hidden] {
+    display: none;
+}
+
+.confirmar-exclusao .editor-botoes {
+    margin-top: 16px;
+}
+
+.btn-excluir-confirmar {
+    background: #E50914;
+    border-color: #E50914;
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn-excluir-confirmar:hover {
+    background: #b20710;
+    border-color: #b20710;
+}
+
+@media (max-width: 560px) {
+    .editor-corpo {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .editor-campos {
+        width: 100%;
+    }
+
+    .editor-botoes .btn-editor {
+        flex: 1 1 100%;
+    }
+}
+
+/* Ajustes: até 5 perfis na mesma linha e editor com fundo sólido */
+.profiles-container {
+    max-width: 1000px;
+}
+
+.grid-perfis {
+    gap: clamp(14px, 2.5vw, 30px);
+}
+
+.editor-perfil {
+    background: #141414;
+}
+
+body:not(.modo-escuro) .editor-perfil {
+    background: #ffffff;
+}

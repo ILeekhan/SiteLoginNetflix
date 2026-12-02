@@ -1474,3 +1474,18 @@ body:not(.modo-escuro) .modal-capa-conteudo h2 {
     .banner-imagem { animation: none; }
     .card, .card-info { transition: none; }
 }
+
+/* Perfis no menu do avatar */
+.menu-perfil-nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.avatar-mini {
+    flex-shrink: 0;
+}
+
+.avatar-emoji {
+    font-weight: 400;
+}

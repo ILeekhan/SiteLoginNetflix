@@ -36,6 +36,13 @@ Fluxo em 3 etapas: identificação, código de 6 dígitos (simulado) e nova senh
 ### Seleção de perfis
 ![Quem está assistindo?](assets/screenshots/05-perfis.jpg)
 
+### Gerenciar perfis
+Adicione até 5 perfis, edite nome, ícone, cor e perfil infantil, ou exclua perfis (o perfil principal da conta não pode ser excluído).
+
+![Modo gerenciar perfis](assets/screenshots/05b-gerenciar-perfis.jpg)
+
+![Editar perfil](assets/screenshots/05c-editar-perfil.jpg)
+
 ### Dashboard
 Banner rotativo com destaque, Top 10 e classificação indicativa.
 
@@ -65,7 +72,8 @@ Linhas de títulos, Top 10 com números grandes e prévia ao passar o mouse.
 * Cadastro com regra de **+18 anos**, validação de **CPF** (dígitos verificadores), **e-mail**, **celular com DDD**, nome de usuário único e medidor de força da senha
 * Recuperação de conta em 3 etapas: identificação (e-mail/CPF + data de nascimento), código de 6 dígitos (simulado) e nova senha
 * Senhas salvas com hash SHA-256 + salt (contas antigas são migradas automaticamente no login)
-* Seleção de Perfis (Principal, Infantil e Convidado), com troca de perfil pelo menu do avatar
+* Seleção de Perfis, com troca de perfil pelo menu do avatar
+* Gerenciar perfis: adicionar (até 5), editar nome, ícone, cor e perfil infantil, e excluir (com confirmação e limpeza da Minha Lista/histórico do perfil)
 * Banner (billboard) rotativo com indicadores, selo Top 10 e classificação indicativa
 * Catálogo em linhas: Continuar assistindo (com barra de progresso), Top 10, Em Alta, Minha Lista, gêneros e Assistidos Recentemente
 * Cards com prévia ao passar o mouse (assistir, Minha Lista, gostei, detalhes)

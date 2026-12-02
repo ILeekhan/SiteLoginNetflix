@@ -5,8 +5,10 @@
 
 // ---------- Verificar login ----------
 const usuarioLogado = App.exigirLogin();
-const perfilAtivo = localStorage.getItem('perfilAtivo') || 'Principal';
-if (usuarioLogado && !localStorage.getItem('perfilAtivo')) {
+// Perfil escolhido em "Quem está assistindo?" (se não existir mais, volta para a escolha)
+const perfil = App.perfilAtivo() || App.obterPerfis()[0];
+const perfilAtivo = perfil.id;
+if (usuarioLogado && !App.perfilAtivo()) {
     window.location.replace('profiles.html');
 }
 
@@ -149,31 +151,27 @@ const Estado = {
 // ==========================================
 // NAVBAR, MENUS E SESSÃO
 // ==========================================
-const nomeExibido = perfilAtivo === 'Principal'
-    ? (usuarioLogado?.nome || 'Principal').split(' ')[0]
-    : perfilAtivo;
+const nomeExibido = perfil.nome;
 
 const avatar = document.getElementById('avatarUsuario');
-avatar.textContent = perfilAtivo === 'Infantil' ? '👶' : perfilAtivo === 'Convidado' ? '👤' : nomeExibido.charAt(0).toUpperCase();
-avatar.dataset.perfil = perfilAtivo;
+App.desenharAvatar(avatar, perfil);
 document.getElementById('nomePerfilContinuar').textContent = nomeExibido;
-if (perfilAtivo === 'Infantil') document.getElementById('perfilTag').textContent = 'Infantil';
+if (perfil.infantil) document.getElementById('perfilTag').textContent = 'Infantil';
 
-// Perfis no menu do avatar
-const perfis = [
-    { nome: 'Principal', rotulo: (usuarioLogado?.nome || 'Principal').split(' ')[0], icone: (usuarioLogado?.nome || 'P').charAt(0).toUpperCase() },
-    { nome: 'Infantil', rotulo: 'Infantil', icone: '👶' },
-    { nome: 'Convidado', rotulo: 'Convidado', icone: '👤' }
-];
-document.getElementById('menuPerfis').innerHTML = perfis
-    .filter(p => p.nome !== perfilAtivo)
-    .map(p => `<button class="menu-item menu-perfil" data-perfil="${p.nome}" role="menuitem">
-        <span class="avatar-mini" data-perfil="${p.nome}">${App.escaparHTML(p.icone)}</span>${App.escaparHTML(p.rotulo)}
-    </button>`).join('');
-document.querySelectorAll('.menu-perfil').forEach(b => b.addEventListener('click', () => {
-    localStorage.setItem('perfilAtivo', b.dataset.perfil);
-    window.location.reload();
-}));
+// Outros perfis no menu do avatar
+const menuPerfis = document.getElementById('menuPerfis');
+App.obterPerfis().filter(p => p.id !== perfilAtivo).forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'menu-item menu-perfil';
+    b.setAttribute('role', 'menuitem');
+    b.innerHTML = `<span class="avatar-mini"></span><span class="menu-perfil-nome">${App.escaparHTML(p.nome)}</span>`;
+    App.desenharAvatar(b.querySelector('.avatar-mini'), p);
+    b.addEventListener('click', () => {
+        localStorage.setItem('perfilAtivo', p.id);
+        window.location.reload();
+    });
+    menuPerfis.appendChild(b);
+});
 
 // Dropdowns (avatar e notificações) — clique e teclado
 function configurarDropdown(botaoId, menuId, containerId) {
