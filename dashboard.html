@@ -85,7 +85,7 @@
             <div class="banner-gradiente"></div>
 
             <div class="banner-conteudo">
-                <p class="banner-selo"><span class="selo-n">N</span> S É R I E</p>
+                <p class="banner-selo"><span class="selo-n">N</span> <span id="bannerTipo">S É R I E</span></p>
                 <h2 id="tituloBanner">Stranger Things</h2>
                 <p class="banner-top" id="bannerTop"></p>
                 <p id="descricaoBanner">Uma cidade pequena enfrenta acontecimentos sobrenaturais e uma dimensão paralela chamada Mundo Invertido.</p>
@@ -120,7 +120,7 @@
 
             <!-- Top 10 -->
             <section class="secao">
-                <h3 class="titulo-secao">Top 10 séries no Brasil hoje</h3>
+                <h3 class="titulo-secao">Top 10 no Brasil hoje</h3>
                 <div class="carrossel-wrapper">
                     <div id="top10" class="carrossel carrossel-top10"></div>
                 </div>
@@ -144,6 +144,21 @@
                 </div>
             </section>
 
+            <!-- Séries e filmes -->
+            <section class="secao">
+                <h3 class="titulo-secao">Séries para maratonar</h3>
+                <div class="carrossel-wrapper">
+                    <div id="linhaSeries" class="carrossel"></div>
+                </div>
+            </section>
+
+            <section class="secao">
+                <h3 class="titulo-secao">Filmes em destaque</h3>
+                <div class="carrossel-wrapper">
+                    <div id="linhaFilmes" class="carrossel"></div>
+                </div>
+            </section>
+
             <!-- Gêneros -->
             <section class="secao">
                 <h3 class="titulo-secao">Ficção científica e fantasia</h3>
@@ -156,6 +171,20 @@
                 <h3 class="titulo-secao">Suspense e mistério</h3>
                 <div class="carrossel-wrapper">
                     <div id="suspense" class="carrossel"></div>
+                </div>
+            </section>
+
+            <section class="secao">
+                <h3 class="titulo-secao">Comédias</h3>
+                <div class="carrossel-wrapper">
+                    <div id="comedia" class="carrossel"></div>
+                </div>
+            </section>
+
+            <section class="secao">
+                <h3 class="titulo-secao">Para assistir em família</h3>
+                <div class="carrossel-wrapper">
+                    <div id="familia" class="carrossel"></div>
                 </div>
             </section>
 
@@ -206,7 +235,7 @@
                     </div>
                     <div class="modal-ficha" id="modalFicha"></div>
                 </div>
-                <h3 class="modal-subtitulo">Títulos semelhantes</h3>
+                <h3 class="modal-subtitulo" id="tituloSemelhantes">Títulos semelhantes</h3>
                 <div class="semelhantes" id="modalSemelhantes"></div>
             </div>
         </div>

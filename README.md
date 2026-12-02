@@ -75,7 +75,8 @@ Linhas de títulos, Top 10 com números grandes e prévia ao passar o mouse.
 * Seleção de Perfis, com troca de perfil pelo menu do avatar
 * Gerenciar perfis: adicionar (até 5), editar nome, ícone, cor e perfil infantil, e excluir (com confirmação e limpeza da Minha Lista/histórico do perfil)
 * Banner (billboard) rotativo com indicadores, selo Top 10 e classificação indicativa
-* Catálogo em linhas: Continuar assistindo (com barra de progresso), Top 10, Em Alta, Minha Lista, gêneros e Assistidos Recentemente
+* Catálogo com 13 títulos (8 séries e 5 filmes) em linhas: Continuar assistindo (com barra de progresso), Top 10, Em Alta, Minha Lista, Séries, Filmes, gêneros, Para assistir em família e Assistidos Recentemente
+* Perfil infantil mostra apenas títulos livres ou para até 12 anos
 * Cards com prévia ao passar o mouse (assistir, Minha Lista, gostei, detalhes)
 * Modal de detalhes com elenco, gêneros e títulos semelhantes
 * Navegação por Séries, Filmes, Bombando e Minha Lista

@@ -17,12 +17,17 @@ if (usuario && filme) {
     if (filme.ano) {
         document.getElementById('playerMeta').innerHTML =
             `<span class="relevancia">${filme.relevancia}% relevante</span> · ${filme.ano} · ` +
-            `<span class="classificacao">${App.escaparHTML(filme.classificacao)}</span> · ${App.escaparHTML(filme.duracao)}`;
+            `<span class="classificacao" data-idade="${App.escaparHTML(filme.classificacao)}">${App.escaparHTML(filme.classificacao)}</span> · ${App.escaparHTML(filme.duracao)}`;
     }
 
     // ✅ URL compatível sem erro 153
     const separador = filme.videoUrl.includes('?') ? '&' : '?';
     document.getElementById('iframeVideo').src = filme.videoUrl + separador + 'autoplay=1&modestbranding=1&showinfo=0';
+
+    // Link alternativo caso o vídeo incorporado não carregue
+    const videoId = filme.videoId || (filme.videoUrl.match(/embed\/([^?]+)/) || [])[1];
+    if (videoId) document.getElementById('linkYoutube').href = `https://www.youtube.com/watch?v=${videoId}`;
+    else document.getElementById('linkYoutube').hidden = true;
 
     // ---------- Histórico e progresso ("Continuar assistindo") ----------
     const chaveHistorico = App.chaveDoPerfil('historico');

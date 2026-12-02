@@ -90,3 +90,21 @@ body:not(.modo-escuro) {
         display: none;
     }
 }
+
+.link-youtube {
+    display: inline-block;
+    margin-top: 14px;
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    text-decoration: underline;
+}
+
+.link-youtube:hover {
+    color: #fff;
+}
+
+.classificacao[data-idade="18"] { background: #000; border-color: #000; }
+.classificacao[data-idade="16"] { background: #c1272d; border-color: #c1272d; }
+.classificacao[data-idade="14"] { background: #f7941d; border-color: #f7941d; }
+.classificacao[data-idade="12"] { background: #ffd400; border-color: #ffd400; color: #000; }
+.classificacao[data-idade="L"] { background: #0c9447; border-color: #0c9447; }

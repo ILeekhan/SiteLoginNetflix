@@ -23,7 +23,7 @@ const Icone = {
 };
 
 // ✅ CATÁLOGO COMPLETO E CORRETO (mesmos títulos, imagens e vídeos)
-const catalogo = [
+const catalogoCompleto = [
     {
         id: 1,
         titulo: "Stranger Things",
@@ -105,6 +105,100 @@ const catalogo = [
         top: 4
     }
 ];
+
+// ---------- Novos títulos (cartazes com arte própria em assets/images/otimizadas) ----------
+function novoTitulo(dados) {
+    const arquivo = `assets/images/otimizadas/${dados.arquivo}.jpg`;
+    return {
+        imagem: arquivo, banner: arquivo, otimizada: arquivo, formato: "paisagem",
+        videoUrl: `https://www.youtube.com/embed/${dados.videoId}?rel=0`,
+        top: 99, destaque: false,
+        ...dados
+    };
+}
+
+catalogoCompleto.push(
+    novoTitulo({
+        id: 5, titulo: "Round 6", arquivo: "Round6", videoId: "oqxAJKy0ii4",
+        descricao: "Centenas de pessoas endividadas aceitam um convite misterioso para disputar jogos infantis. O prêmio é bilionário, mas perder custa a vida.",
+        tipo: "serie", ano: 2021, classificacao: "16", duracao: "3 temporadas", relevancia: 97,
+        generos: ["Suspense", "Drama", "Ação", "Sul-coreana"], clima: ["Tenso", "Violento", "Sombrio"],
+        elenco: ["Lee Jung-jae", "Park Hae-soo", "Wi Ha-joon", "Jung Ho-yeon"], top: 5, destaque: true
+    }),
+    novoTitulo({
+        id: 6, titulo: "La Casa de Papel", arquivo: "LaCasaDePapel", videoId: "_InqQJRqGW4",
+        descricao: "Um misterioso Professor reúne oito criminosos para executar o maior assalto da história da Espanha: invadir a Casa da Moeda.",
+        tipo: "serie", ano: 2017, classificacao: "16", duracao: "5 partes", relevancia: 95,
+        generos: ["Suspense", "Ação", "Policial", "Espanhola"], clima: ["Empolgante", "Tenso", "Ousado"],
+        elenco: ["Úrsula Corberó", "Álvaro Morte", "Itziar Ituño", "Pedro Alonso"], top: 6, destaque: true
+    }),
+    novoTitulo({
+        id: 7, titulo: "Bridgerton", arquivo: "Bridgerton", videoId: "gpv7ayf_tyE",
+        descricao: "Na alta sociedade de Londres do século 19, os oito irmãos Bridgerton procuram o amor entre bailes, fofocas e uma colunista anônima.",
+        tipo: "serie", ano: 2020, classificacao: "16", duracao: "4 temporadas", relevancia: 93,
+        generos: ["Romance", "Drama", "Época"], clima: ["Romântico", "Glamouroso", "Envolvente"],
+        elenco: ["Phoebe Dynevor", "Jonathan Bailey", "Nicola Coughlan", "Regé-Jean Page"], top: 7
+    }),
+    novoTitulo({
+        id: 8, titulo: "Lupin", arquivo: "Lupin", videoId: "ga0iTWXCGa0",
+        descricao: "Inspirado pelas aventuras de Arsène Lupin, o ladrão Assane Diop decide vingar o pai, injustiçado por uma família rica e poderosa.",
+        tipo: "serie", ano: 2021, classificacao: "14", duracao: "3 partes", relevancia: 94,
+        generos: ["Mistério", "Policial", "Suspense", "Francesa"], clima: ["Engenhoso", "Elegante", "Empolgante"],
+        elenco: ["Omar Sy", "Ludivine Sagnier", "Clotilde Hesme"], top: 9
+    }),
+    novoTitulo({
+        id: 9, titulo: "Glass Onion: Um Mistério Knives Out", arquivo: "GlassOnion", videoId: "gj5ibYSz8C0",
+        descricao: "O detetive Benoit Blanc viaja para uma ilha grega, onde um bilionário reúne amigos para um jogo de mistério que termina em crime de verdade.",
+        tipo: "filme", ano: 2022, classificacao: "14", duracao: "2h19min", relevancia: 92,
+        generos: ["Mistério", "Comédia", "Policial"], clima: ["Divertido", "Engenhoso", "Intrigante"],
+        elenco: ["Daniel Craig", "Edward Norton", "Janelle Monáe", "Kate Hudson"], top: 8, destaque: true
+    }),
+    novoTitulo({
+        id: 10, titulo: "Não Olhe para Cima", arquivo: "NaoOlheParaCima", videoId: "RbIxYm3mKzI",
+        descricao: "Dois astrônomos descobrem que um cometa vai destruir a Terra e saem em uma turnê pela mídia para avisar uma humanidade que não quer ouvir.",
+        tipo: "filme", ano: 2021, classificacao: "14", duracao: "2h18min", relevancia: 90,
+        generos: ["Comédia", "Ficção científica", "Sátira"], clima: ["Irreverente", "Ácido", "Provocante"],
+        elenco: ["Leonardo DiCaprio", "Jennifer Lawrence", "Meryl Streep", "Jonah Hill"], top: 10
+    }),
+    novoTitulo({
+        id: 11, titulo: "Enola Holmes", arquivo: "EnolaHolmes", videoId: "1d0Zf9sXlHk",
+        descricao: "Quando a mãe desaparece no dia do seu aniversário de 16 anos, a irmã caçula de Sherlock Holmes usa sua inteligência para encontrá-la.",
+        tipo: "filme", ano: 2020, classificacao: "12", duracao: "2h03min", relevancia: 91,
+        generos: ["Mistério", "Aventura", "Época", "Família"], clima: ["Divertido", "Inteligente", "Aventureiro"],
+        elenco: ["Millie Bobby Brown", "Henry Cavill", "Sam Claflin", "Helena Bonham Carter"]
+    }),
+    novoTitulo({
+        id: 12, titulo: "Klaus", arquivo: "Klaus", videoId: "taE3PwurhYM",
+        descricao: "Um carteiro mimado é enviado para uma ilha gelada e faz amizade com um carpinteiro recluso que fabrica brinquedos. Assim nasce uma lenda.",
+        tipo: "filme", ano: 2019, classificacao: "L", duracao: "1h37min", relevancia: 98,
+        generos: ["Animação", "Família", "Comédia", "Natal"], clima: ["Emocionante", "Encantador", "Divertido"],
+        elenco: ["Jason Schwartzman", "J.K. Simmons", "Rashida Jones"], destaque: true
+    }),
+    novoTitulo({
+        id: 13, titulo: "A Família Mitchell e a Revolta das Máquinas", arquivo: "FamiliaMitchell", videoId: "_ak5dFt8Ar0",
+        descricao: "Uma viagem de carro em família vira uma missão para salvar o mundo quando os robôs se rebelam contra a humanidade.",
+        tipo: "filme", ano: 2021, classificacao: "L", duracao: "1h54min", relevancia: 96,
+        generos: ["Animação", "Família", "Comédia", "Ficção científica"], clima: ["Hilário", "Animado", "Caloroso"],
+        elenco: ["Abbi Jacobson", "Danny McBride", "Maya Rudolph"], destaque: true
+    })
+);
+
+// Títulos originais também aparecem no banner
+catalogoCompleto.filter(i => i.id <= 4).forEach(i => { i.destaque = true; });
+
+// Perfil infantil: só títulos livres ou para até 12 anos
+const CLASSIFICACAO_INFANTIL = ['L', '10', '12'];
+const catalogo = perfil.infantil
+    ? catalogoCompleto.filter(i => CLASSIFICACAO_INFANTIL.includes(i.classificacao))
+    : catalogoCompleto;
+const destaques = catalogo.filter(i => i.destaque).length ? catalogo.filter(i => i.destaque) : catalogo;
+
+const nomeTipo = (item) => item.tipo === 'filme' ? 'filmes' : 'séries';
+function textoTop(item) {
+    return item.top <= 10
+        ? `<span class="top10-selo">TOP<b>10</b></span> Top ${item.top} em ${nomeTipo(item)} hoje`
+        : '';
+}
 
 const porId = (id) => catalogo.find(i => i.id === Number(id));
 const img = (item) => item.otimizada || item.imagem;
@@ -232,14 +326,18 @@ document.getElementById('btnConta').addEventListener('click', () => {
 
 // Notificações (novidades do catálogo)
 const notificacoes = [
+    { id: 9, texto: 'Novo filme', sub: 'Glass Onion · Já disponível' },
+    { id: 5, texto: 'Nova temporada', sub: 'Round 6 · Já disponível' },
+    { id: 12, texto: 'Para assistir em família', sub: 'Klaus' },
     { id: 3, texto: 'Nova temporada', sub: 'Wandinha · Já disponível' },
     { id: 1, texto: 'Top 1 no Brasil hoje', sub: 'Stranger Things' },
-    { id: 2, texto: 'Recomendado para você', sub: 'The Witcher' },
-    { id: 4, texto: 'Você vai gostar', sub: 'Dark · Ficção científica' }
-];
+    { id: 13, texto: 'Recomendado para você', sub: 'A Família Mitchell' },
+    { id: 2, texto: 'Recomendado para você', sub: 'The Witcher' }
+].filter(n => porId(n.id)).slice(0, 5); // perfil infantil só vê títulos permitidos
 const lidas = App.ler(App.chaveDoPerfil('notifLidas'), false);
 const badge = document.getElementById('badgeNotificacoes');
-badge.hidden = lidas;
+badge.textContent = notificacoes.length;
+badge.hidden = lidas || !notificacoes.length;
 document.getElementById('listaNotificacoes').innerHTML = notificacoes.map(n => {
     const item = porId(n.id);
     return `<button class="notificacao" data-id="${item.id}" role="menuitem">
@@ -272,14 +370,14 @@ const bannerImg = document.getElementById('bannerImagem');
 const bannerFundo = document.getElementById('bannerFundo');
 const indicadores = document.getElementById('bannerIndicadores');
 
-indicadores.innerHTML = catalogo.map((item, i) =>
+indicadores.innerHTML = destaques.map((item, i) =>
     `<button role="tab" aria-label="${item.titulo}" data-i="${i}"></button>`).join('');
 indicadores.querySelectorAll('button').forEach(b =>
     b.addEventListener('click', () => { mostrarBanner(Number(b.dataset.i)); reiniciarBanner(); }));
 
 function mostrarBanner(i) {
-    indiceBanner = (i + catalogo.length) % catalogo.length;
-    const item = catalogo[indiceBanner];
+    indiceBanner = (i + destaques.length) % destaques.length;
+    const item = destaques[indiceBanner];
 
     bannerEl.classList.add('trocando');
     setTimeout(() => {
@@ -292,8 +390,8 @@ function mostrarBanner(i) {
         document.getElementById('descricaoBanner').textContent = item.descricao;
         document.getElementById('classificacaoBanner').textContent = item.classificacao;
         document.getElementById('classificacaoBanner').dataset.idade = item.classificacao;
-        document.getElementById('bannerTop').innerHTML =
-            `<span class="top10-selo">TOP<b>10</b></span> Top ${item.top} em séries hoje`;
+        document.getElementById('bannerTop').innerHTML = textoTop(item);
+        document.getElementById('bannerTipo').textContent = item.tipo === 'filme' ? 'F I L M E' : 'S É R I E';
         bannerEl.classList.remove('trocando');
     }, 250);
 
@@ -309,8 +407,8 @@ function reiniciarBanner() {
 }
 
 // ✅ BOTÕES DO BANNER
-document.getElementById('btnBannerAssistir').addEventListener('click', () => assistir(catalogo[indiceBanner]));
-document.getElementById('btnBannerInfo').addEventListener('click', () => abrirModal(catalogo[indiceBanner]));
+document.getElementById('btnBannerAssistir').addEventListener('click', () => assistir(destaques[indiceBanner]));
+document.getElementById('btnBannerInfo').addEventListener('click', () => abrirModal(destaques[indiceBanner]));
 
 // ==========================================
 // ✅ CARDS
@@ -378,6 +476,8 @@ function renderizarCards(lista, containerId, opcoes = {}) {
     const container = document.getElementById(containerId);
     if (!container) return;
     container.innerHTML = '';
+    const secao = container.closest('.secao');
+    if (secao && opcoes.ocultarVazio) secao.hidden = lista.length === 0;
     if (lista.length === 0) {
         container.innerHTML = `<p class="vazio-lista">${opcoes.vazio || 'Sua lista está vazia.'}</p>`;
         return;
@@ -460,18 +560,18 @@ function abrirModal(item) {
     document.getElementById('modalTitulo').textContent = item.titulo;
     document.getElementById('modalDescricao').textContent = item.descricao;
     document.getElementById('modalMeta').innerHTML = `${metaHTML(item)} <span>${item.ano}</span>`;
-    document.getElementById('modalTop').innerHTML =
-        `<span class="top10-selo">TOP<b>10</b></span> Top ${item.top} em séries hoje`;
+    document.getElementById('modalTop').innerHTML = textoTop(item);
     document.getElementById('modalFicha').innerHTML = `
         <p><span>Elenco:</span> ${item.elenco.map(App.escaparHTML).join(', ')}</p>
         <p><span>Gêneros:</span> ${item.generos.join(', ')}</p>
-        <p><span>Esta série é:</span> ${item.clima.join(', ')}</p>`;
+        <p><span>${item.tipo === 'filme' ? 'Este filme é' : 'Esta série é'}:</span> ${item.clima.join(', ')}</p>`;
     preencherBotoesModal(item);
 
     const semelhantes = catalogo
-        .filter(i => i.id !== item.id)
+        .filter(i => i.id !== item.id && i.generos.some(g => item.generos.includes(g)))
         .sort((a, b) => b.generos.filter(g => item.generos.includes(g)).length -
-            a.generos.filter(g => item.generos.includes(g)).length);
+            a.generos.filter(g => item.generos.includes(g)).length)
+        .slice(0, 6);
     const cont = document.getElementById('modalSemelhantes');
     cont.innerHTML = semelhantes.map(s => `
         <button class="semelhante" data-id="${s.id}" aria-label="${App.escaparHTML(s.titulo)}">
@@ -483,6 +583,7 @@ function abrirModal(item) {
                 <small>${App.escaparHTML(s.descricao)}</small>
             </span>
         </button>`).join('');
+    document.getElementById('tituloSemelhantes').hidden = semelhantes.length === 0;
     cont.querySelectorAll('.semelhante').forEach(b => b.addEventListener('click', () => {
         abrirModal(porId(b.dataset.id));
         modal.scrollTop = 0;
@@ -625,21 +726,27 @@ campoBusca.addEventListener('keydown', (e) => { if (e.key === 'Escape') { limpar
 function atualizarTudo() {
     const historico = Estado.historico();
     const continuar = historico.filter(h => (h.progresso || 0) < 95).map(h => porId(h.id));
+    const comGenero = (...generos) => catalogo.filter(i => i.generos.some(g => generos.includes(g)));
+    const oculta = { ocultarVazio: true };
 
-    // Continuar Assistindo: histórico do perfil (ou catálogo se ainda não assistiu nada)
-    renderizarCards(continuar.length ? continuar : catalogo, 'continuarAssistindo', { progresso: true });
-    renderizarCards([...catalogo].sort((a, b) => a.top - b.top), 'top10', { top: true });
-    renderizarCards(catalogo, 'emAlta');
+    // Continuar Assistindo: histórico do perfil (ou os destaques se ainda não assistiu nada)
+    renderizarCards(continuar.length ? continuar : destaques, 'continuarAssistindo', { progresso: true });
+    renderizarCards(catalogo.filter(i => i.top <= 10).sort((a, b) => a.top - b.top), 'top10', { top: true, ...oculta });
+    renderizarCards([...catalogo].sort((a, b) => b.relevancia - a.relevancia), 'emAlta');
 
     const lista = Estado.lista().map(porId);
     document.getElementById('contadorLista').textContent = lista.length;
     renderizarCards(lista, 'minhaLista', { vazio: 'Sua lista está vazia. Clique em + em um título para adicioná-lo.' });
 
-    renderizarCards(catalogo.filter(i => i.generos.some(g => ['Ficção científica', 'Fantasia'].includes(g))), 'ficcao');
-    renderizarCards(catalogo.filter(i => i.generos.some(g => ['Mistério', 'Suspense', 'Terror'].includes(g))), 'suspense');
+    renderizarCards(catalogo.filter(i => i.tipo === 'serie'), 'linhaSeries', oculta);
+    renderizarCards(catalogo.filter(i => i.tipo === 'filme'), 'linhaFilmes', oculta);
+    renderizarCards(comGenero('Ficção científica', 'Fantasia'), 'ficcao', oculta);
+    renderizarCards(comGenero('Mistério', 'Suspense', 'Terror', 'Policial'), 'suspense', oculta);
+    renderizarCards(comGenero('Comédia', 'Sátira'), 'comedia', oculta);
+    renderizarCards(comGenero('Família', 'Animação'), 'familia', oculta);
 
     const recentes = historico.map(h => porId(h.id));
-    renderizarCards(recentes.length ? recentes : catalogo.slice(0, 2), 'assistidosRecentes', { progresso: true });
+    renderizarCards(recentes.length ? recentes : destaques.slice(0, 2), 'assistidosRecentes', { progresso: true });
 
     if (campoBusca.value.trim()) campoBusca.dispatchEvent(new Event('input'));
     else if (viewAtual !== 'inicio') mudarView(viewAtual, false);

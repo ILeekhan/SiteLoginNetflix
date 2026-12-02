@@ -468,7 +468,7 @@ body:not(.modo-escuro) .navbar.scrolled .perfil-tag { color: #141414; }
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(77deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 35%, transparent 70%),
+        linear-gradient(77deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.62) 38%, rgba(0, 0, 0, 0.12) 72%),
         linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
     pointer-events: none;
 }
@@ -935,6 +935,8 @@ body:not(.modo-escuro) .modal-corpo .btn-circulo {
 .classificacao[data-idade="16"] { background: #c1272d; color: #fff; border-color: #c1272d; }
 .classificacao[data-idade="14"] { background: #f7941d; color: #fff; border-color: #f7941d; }
 .classificacao[data-idade="12"] { background: #ffd400; color: #000; border-color: #ffd400; }
+.classificacao[data-idade="10"] { background: #0f7dc2; color: #fff; border-color: #0f7dc2; }
+.classificacao[data-idade="L"] { background: #0c9447; color: #fff; border-color: #0c9447; }
 
 .hd {
     border: 1px solid rgba(128, 128, 128, 0.7);
