@@ -13,6 +13,52 @@ Projeto desenvolvido para fins de estudo e portfólio, inspirado na experiência
 🔗 Projeto Online:
 https://ileekhan.github.io/SiteLoginNetflix/
 
+## 📸 Telas
+
+### Página inicial
+![Página inicial com chamada para cadastro](assets/screenshots/01-inicio.jpg)
+
+### Login
+Entrada por e-mail, usuário ou CPF, com "Lembrar de mim" e mostrar/ocultar senha.
+
+![Tela de login](assets/screenshots/02-login.jpg)
+
+### Criar conta (+18, CPF, e-mail e celular)
+Validação em tempo real: idade mínima de 18 anos, CPF com dígitos verificadores, e-mail, celular com DDD e força da senha.
+
+![Cadastro com validação dos campos](assets/screenshots/03-cadastro-validacao.jpg)
+
+### Recuperar conta
+Fluxo em 3 etapas: identificação, código de 6 dígitos (simulado) e nova senha.
+
+![Recuperação de conta com código de verificação](assets/screenshots/04-recuperar-conta.jpg)
+
+### Seleção de perfis
+![Quem está assistindo?](assets/screenshots/05-perfis.jpg)
+
+### Dashboard
+Banner rotativo com destaque, Top 10 e classificação indicativa.
+
+![Dashboard com banner em destaque](assets/screenshots/06-dashboard.jpg)
+
+### Catálogo
+Linhas de títulos, Top 10 com números grandes e prévia ao passar o mouse.
+
+![Catálogo com prévia do card](assets/screenshots/07-catalogo-hover.jpg)
+
+### Detalhes do título
+![Janela de detalhes com elenco, gêneros e títulos semelhantes](assets/screenshots/08-detalhes.jpg)
+
+### Busca
+![Busca por gênero](assets/screenshots/09-busca.jpg)
+
+### Celular
+<p>
+  <img src="assets/screenshots/10-celular-dashboard.jpg" alt="Dashboard no celular" width="280">
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/11-celular-login.jpg" alt="Login no celular" width="280">
+</p>
+
 ## 📋 Funcionalidades
 
 * Login por e-mail, nome de usuário ou CPF, com "Lembrar de mim" e bloqueio temporário após 5 tentativas erradas
